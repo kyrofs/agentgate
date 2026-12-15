@@ -1,0 +1,34 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: node ${{ matrix.node }} / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Syntax
+        shell: bash
+        run: |
+          node --check bin/agentgate.mjs
+          for file in lib/*.mjs lib/adapters/*.mjs test/*.mjs test/fixtures/*.mjs test/fixtures/repo/*.mjs; do node --check "$file"; done
+      - name: Suite
+        run: node test/run.mjs
+      - name: CLI smoke
+        shell: bash
+        run: |
+          node bin/agentgate.mjs --version
+          node bin/agentgate.mjs --help > /dev/null

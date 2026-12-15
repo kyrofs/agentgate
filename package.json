@@ -1,0 +1,43 @@
+{
+  "name": "@kyrofs/agentgate",
+  "version": "0.4.6",
+  "description": "Record agent traces as cassettes and gate model, prompt or harness upgrades on structural diffs.",
+  "type": "module",
+  "bin": {
+    "agentgate": "bin/agentgate.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "docs",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/run.mjs"
+  },
+  "keywords": [
+    "agents",
+    "evals",
+    "regression",
+    "cassettes",
+    "llm",
+    "mcp"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kyrofs/agentgate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kyrofs/agentgate/issues"
+  },
+  "homepage": "https://github.com/kyrofs/agentgate#readme",
+  "publishConfig": {
+    "access": "public"
+  }
+}
